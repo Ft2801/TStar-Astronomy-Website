@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="9-BXZmG4fmiha2tDLhSlW_gI8XIvoNpyeNT2-x5YxdE" />
+    <title>TStar Astronomy Software</title>
+
+    <!-- SEO Meta -->
+    <meta name="description" content="TStar is a powerful, free and open-source astronomy software for astrophotography image processing. Created by Fabio Tempera. Supports FITS, AI denoising, plate solving, color calibration and more.">
+    <meta name="keywords" content="TStar, tstar astronomy, tstar software, tstar github, tstar fabio tempera, tstar astronomia, fabio tempera tstar, tstar astronomy software, T-Star, t-star astronomy, astronomy software, astrophotography software, astrophotography processing, FITS processing, image stacking, plate solving, color calibration, deep sky imaging, star removal, narrowband processing, astro image processing, software astronomico, astrofotografia, elaborazione astrofotografica, free astrophotography software, open source astronomy, astrophotography tools, imaging software, star analysis, DSO imaging, galaxy processing, nebula enhancement, astronomical data analysis, image stretching, photometric calibration, spectral processing, light curve analysis, image restoration, AI denoising, quantum efficiency, color preservation, metadata handling, WCS plate solving, astrometry, photometry, spectroscopy, raw image converter, FITS viewer, multi-band imaging, narrowband filters, Ha OIII SII, drizzle integration, image registration, star mask creation, luminance extraction, sky background removal, gradient removal, color balance, white balance correction, detailed star enhancement, high resolution processing, scientific image processing">.
+    <meta name="author" content="Fabio Tempera">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ft2801.github.io/TStar-Astronomy-Website/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="TStar Astronomy Software">
+    <meta property="og:description" content="Professional astrophotography processing suite. Free, open-source, cross-platform. Created by Fabio Tempera.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ft2801.github.io/TStar-Astronomy-Website/">
+    <meta property="og:image" content="https://ft2801.github.io/TStar-Astronomy-Website/images/nebula-bg.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="TStar Astronomy Software">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TStar — Astronomy Software">
+    <meta name="twitter:description" content="Professional astrophotography processing suite by Fabio Tempera.">
+    <meta name="twitter:image" content="https://ft2801.github.io/TStar-Astronomy-Website/images/nebula-bg.webp">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TStar",
+        "alternateName": ["T-Star", "TStar Astronomy", "TStar Software"],
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows, macOS",
+        "author": {
+            "@type": "Person",
+            "name": "Fabio Tempera",
+            "url": "https://github.com/Ft2801"
+        },
+        "description": "Professional astrophotography processing suite combining high-performance signal processing with AI-based restoration tools.",
+        "url": "https://ft2801.github.io/TStar-Astronomy-Website/",
+        "downloadUrl": "https://github.com/Ft2801/TStar/releases",
+        "license": "https://opensource.org/licenses/MIT",
+        "softwareVersion": "latest",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="images/nebula-bg.webp" as="image">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" as="style">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="images/Logo.webp">
+    <link rel="apple-touch-icon" href="images/Logo.webp">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0e17">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-spinner"></div>
+            <div class="preloader-text">Caricamento...</div>
+        </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <!-- HEADER -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="header-logo">
+                <img src="images/Logo.webp" alt="TStar Logo" width="40" height="40">
+                <span>TStar</span>
+            </a>
+            <nav class="header-nav" id="header-nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="tutorials.html" class="nav-link">Tutorials</a>
+                <a href="https://github.com/Ft2801/TStar/releases" class="nav-link btn-download" target="_blank" rel="noopener noreferrer">Download</a>
+            </nav>
+            <div class="header-actions">
+                <button class="search-toggle" id="search-toggle" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <div class="search-input-wrap">
+                <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Cerca strumenti, feature, tutorial..." autocomplete="off" autofocus>
+                <button class="search-close" id="search-close" aria-label="Close search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <img src="images/Logo.webp" alt="TStar Logo" class="hero-logo" width="120" height="120" loading="eager">
+            <h1 class="hero-title">TStar</h1>
+            <p class="hero-subtitle">Astronomy Software</p>
+            <p class="hero-tagline">Professional Astrophotography Processing Suite</p>
+            <div class="hero-buttons">
+                <a href="https://github.com/Ft2801/TStar/releases" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download</a>
+                <a href="tutorials.html" class="btn btn-secondary">Tutorials</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMAGE COMPARISON SECTION -->
+    <section class="comparison-section" id="image-comparison">
+        <div class="container">
+            <h2 class="section-title fade-line" style="margin-bottom: 48px;">TStar in Azione</h2>
+            <div class="comparison-wrapper">
+                <p class="comparison-subtitle fade-line">Scorri la barra per confrontare l'immagine originale con il risultato elaborato</p>
+                <div class="comparison-container">
+                    <div class="comparison-original">
+                        <img src="images/orion.webp" alt="Original Image" loading="lazy">
+                        <div class="comparison-label" data-for="original">Originale</div>
+                    </div>
+
+                    <div class="comparison-final">
+                        <img src="images/original.webp" alt="Final Result" loading="lazy" id="comparisonFinalImg" class="comparison-final-img">
+                        <div class="comparison-label" data-for="final">Elaborato con TStar</div>
+                    </div>
+
+                    <div class="comparison-slider" id="comparisonSlider"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- Overview -->
+        <section class="content-section" id="overview">
+            <div class="container">
+                <h2 class="section-title fade-line">Panoramica</h2>
+                <p class="fade-line">TStar è una piattaforma di elaborazione immagini potente, basata su C++17/Qt6, progettata esplicitamente per l'astrofotografia. Combina algoritmi di elaborazione del segnale ad alte prestazioni con moderni strumenti di restauro basati su intelligenza artificiale per aiutare gli astrofotografi a produrre immagini di qualità scientifica dai loro dati grezzi.</p>
+                <p class="fade-line">Creato da <strong>Fabio Tempera</strong> e distribuito con licenza MIT, TStar è completamente gratuito e open-source.</p>
+                <p class="fade-line">TStar supporta i formati FITS, XISF, TIFF e PNG comunemente utilizzati in astrofotografia.</p>
+            </div>
+        </section>
+
+        <!-- Key Features -->
+        <section class="content-section" id="key-features">
+            <div class="container">
+                <h2 class="section-title fade-line">Caratteristiche principali</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Supporto FITS nativo:</strong> piena compatibilità con file FITS a 8, 16, 32-bit interi e in virgola mobile.</li>
+                    <li class="fade-line"><strong>Workspace MDI:</strong> interfaccia Multi-Document flessibile che consente la modifica simultanea di più immagini.</li>
+                    <li class="fade-line"><strong>Gestione progetti:</strong> progetti workspace completi con directory di lavoro dedicate, flusso di lavoro con progetti recenti, sidebar con console di log e ispettore degli header.</li>
+                    <li class="fade-line"><strong>Astrometria professionale:</strong> plate solving nativo + ASTAP con strumenti downstream consapevoli del WCS.</li>
+                    <li class="fade-line"><strong>Calibrazione colore scientifica:</strong> flussi di lavoro PCC e SPCC per correzione cromatica fisicamente fondata.</li>
+                    <li class="fade-line"><strong>Motore di annotazione automatico:</strong> overlay di cataloghi (Messier/NGC/IC/LdN/Sh2/Stelle/Costellazioni) con griglia WCS opzionale.</li>
+                    <li class="fade-line"><strong>Gestione avanzata delle viste:</strong> sottofinestre con aspect ratio preservato, modalità tiling, anteprime delle viste ridotte e lente d'ingrandimento.</li>
+                    <li class="fade-line"><strong>Cross-platform:</strong> pienamente supportato su Windows e macOS (Intel e Apple Silicon), con prestazioni ottimizzate.</li>
+                    <li class="fade-line"><strong>Multilingua:</strong> disponibile in inglese, tedesco, spagnolo, francese e italiano.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- File Formats -->
+        <section class="content-section" id="file-formats">
+            <div class="container">
+                <h2 class="section-title fade-line">Formati file, profondità di bit e I/O</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Formati supportati in lettura:</strong> FITS/FIT, XISF, TIFF/TIF, PNG, JPG/JPEG, BMP, RAW e oltre 20 formati RAW nativi della fotocamera (CR2/CR3/CRW per Canon, NEF/NRW per Nikon, ARW per Sony, DNG, ORF/ORI per Olympus, RW2 per Panasonic, RAF per Fujifilm, PEF/PTX per Pentax, RAW/RWL/SRW per altri).</li>
+                    <li class="fade-line"><strong>Contenitori multi-immagine:</strong> file FITS multi-extension e XISF multi-immagine supportati, con caricamento per-extension/immagine.</li>
+                    <li class="fade-line"><strong>Formati di salvataggio:</strong> FITS, XISF, TIFF, PNG, JPG con comportamento consapevole del formato per dati scientifici vs esportazioni di visualizzazione.</li>
+                    <li class="fade-line"><strong>Profondità di bit consapevole:</strong> flussi di lavoro a 8/16/32 bit interi e 32-bit floating-point per formati scientifici; opzioni di esportazione orientate alla visualizzazione per PNG/JPG.</li>
+                    <li class="fade-line"><strong>Gestione RAW:</strong> caricamento RAW nativo (quando LibRaw è disponibile), tracciamento dei metadati del pattern Bayer, e pipeline di conversione Debayer completa.</li>
+                    <li class="fade-line"><strong>Preservazione di header e metadati:</strong> propagazione metadati FITS/XISF, persistenza ed editing WCS, supporto profilo ICC, e snapshot dello stato del progetto.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Stretching -->
+        <section class="content-section" id="stretching">
+            <div class="container">
+                <h2 class="section-title fade-line">Stretching e trasformazione lineare–non lineare</h2>
+                <p class="fade-line">Strumenti per trasformare dati grezzi lineari in immagini visualizzabili.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Auto Stretch (statistico):</strong> applica automaticamente uno stretch basato sull'analisi statistica. Ideale per anteprime rapide.</li>
+                    <li class="fade-line"><strong>Generalized Hyperbolic Stretch (GHS):</strong> stretching all'avanguardia con controllo indipendente su ombre, mezzitoni e alte luci. Parametri D, B, SP, LP/HP e BP completamente regolabili.</li>
+                    <li class="fade-line"><strong>Histogram Transformation:</strong> regolazione classica dei livelli con anteprima logaritmica in tempo reale. Controllo manuale di ombre, mezzitoni e alte luci.</li>
+                    <li class="fade-line"><strong>Curves Transformation:</strong> regolazione di contrasto e colore basata su spline di precisione, per ogni canale RGB indipendentemente o insieme.</li>
+                    <li class="fade-line"><strong>ArcSinh Stretch:</strong> stretch che preserva il colore aumentando saturazione e contrasto.</li>
+                    <li class="fade-line"><strong>Star Stretch:</strong> strumento specializzato per lo stretching delle stelle con controllo dell'espansione, color boost e SCNR opzionale.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Color Calibration -->
+        <section class="content-section" id="color-calibration">
+            <div class="container">
+                <h2 class="section-title fade-line">Calibrazione e correzione del colore</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Photometric Color Calibration (PCC):</strong> risolve la plate dell'immagine e calibra i colori sulla base dei cataloghi fotometrici stellari Gaia/APASS. Richiede dati WCS.</li>
+                    <li class="fade-line"><strong>Spectrophotometric Color Calibration (SPCC):</strong> calibrazione basata sulla risposta spettrale utilizzando dati SED/filtro/sensore per un rendering cromatico fisicamente coerente.</li>
+                    <li class="fade-line"><strong>PCC Distribution:</strong> visualizza la distribuzione cromatica delle stelle dopo la calibrazione con grafici scatter Red/Green e Blue/Green.</li>
+                    <li class="fade-line"><strong>Catalog Background Extraction (CBE):</strong> estrazione avanzata del fondo usando immagini di riferimento da catalogo (DSS2, ecc.) per modelli di gradiente altamente accurati.</li>
+                    <li class="fade-line"><strong>Auto Background Extraction (ABE):</strong> modella e rimuove i gradienti da inquinamento luminoso utilizzando interpolazione polinomiale o RBF. Modalità sottrazione o divisione.</li>
+                    <li class="fade-line"><strong>Background Neutralization:</strong> rimuove le dominanti cromatiche allineando i canali del fondo cielo.</li>
+                    <li class="fade-line"><strong>Temperature / Tint:</strong> regolazione manuale del bilanciamento del bianco spostando le tonalità di colore e le tinte verde/magenta.</li>
+                    <li class="fade-line"><strong>Magenta Correction:</strong> soppressione dedicata della dominante magenta per flussi di lavoro deep-sky, con controllo di intensità, preservazione dei dettagli e modalità canale.</li>
+                    <li class="fade-line"><strong>Selective Color Correction:</strong> regolazione precisa di CMY/RGB/L/S/C all'interno di intervalli specifici di tonalità.</li>
+                    <li class="fade-line"><strong>SCNR (Subtractive Chromatic Noise Reduction):</strong> rimuove il rumore cromatico generico verde/magenta, comune nelle immagini OSC/DSLR.</li>
+                    <li class="fade-line"><strong>Saturation:</strong> regolazione dell'intensità cromatica con opzioni di preservazione della luminanza e protezione di luci e ombre.</li>
+                    <li class="fade-line"><strong>Workspace Color Management:</strong> comportamento cromatico coerente tra strumenti e sessioni nel workspace del progetto.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- AI & Restoration -->
+        <section class="content-section" id="ai-restoration">
+            <div class="container">
+                <h2 class="section-title fade-line">AI e restauro</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Cosmic Clarity:</strong> riduzione del rumore e sharpening basati su deep learning. Affina stelle e dettagli riducendo il rumore senza perdita di informazione.</li>
+                    <li class="fade-line"><strong>GraXpert Integration:</strong> ponte diretto verso GraXpert per la rimozione AI dei gradienti, più potente dell'ABE tradizionale.</li>
+                    <li class="fade-line"><strong>StarNet++ Integration:</strong> rimozione automatica delle stelle per creare immagini starless destinate a elaborazione separata. Crea opzionalmente una maschera di sole stelle.</li>
+                    <li class="fade-line"><strong>Aberration Remover (RAR):</strong> corregge l'aberrazione cromatica e gli aloni stellari.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Channel Management -->
+        <section class="content-section" id="channel-management">
+            <div class="container">
+                <h2 class="section-title fade-line">Gestione canali</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Extract / Combine Channels:</strong> divide un'immagine RGB in canali Mono separati o combina canali Mono in RGB.</li>
+                    <li class="fade-line"><strong>Linear Fit:</strong> equalizza le intensità dei canali RGB abbinando le mediane per un bilanciamento cromatico neutro.</li>
+                    <li class="fade-line"><strong>Debayer:</strong> converte immagini RAW con pattern Bayer in immagini a colori completi.</li>
+                    <li class="fade-line"><strong>Extract / Recombine Luminance:</strong> estrazione indipendente e fusione del canale di luminanza con intensità regolabile.</li>
+                    <li class="fade-line"><strong>Remove Pedestal:</strong> rileva automaticamente e sottrae il valore minimo di pixel (livello di nero). Essenziale prima dello stretching.</li>
+                    <li class="fade-line"><strong>Image Blending:</strong> strumento avanzato per la fusione di due immagini con modalità di fusione stile Photoshop (Normal, Multiply, Screen, Overlay, ecc.) e maschere di range/feathering.</li>
+                    <li class="fade-line"><strong>Star Recomposition:</strong> strumento avanzato per riunire immagini starless e stelle con modalità di fusione regolabili.</li>
+                    <li class="fade-line"><strong>Perfect Palette Picker:</strong> mappatura di dati narrowband (SHO, HOO, ecc.) su palette artistiche con anteprima in tempo reale e preset (Hubble, Foraxx e altri).</li>
+                    <li class="fade-line"><strong>Continuum Subtraction:</strong> migliora i dettagli narrowband sottraendo il continuo a banda larga/luce stellare con Q-Factor regolabile.</li>
+                    <li class="fade-line"><strong>Align Channels:</strong> allinea più immagini aperte (narrowband/RGB) mediante registrazione stellare.</li>
+                    <li class="fade-line"><strong>NB → RGB Stars:</strong> strumento specializzato per fondere canali stellari narrowband con dati stellari RGB, con regolazione Ha:OIII, stretch stellare e saturazione.</li>
+                    <li class="fade-line"><strong>Narrowband Normalization:</strong> bilancia i canali narrowband per il compositing con recupero delle alte luci e compressione della gamma dinamica.</li>
+                    <li class="fade-line"><strong>Multiscale Decomposition:</strong> scompone le immagini in strati wavelet per editing specifico per scala, con guadagno, soglia e riduzione rumore indipendenti per ogni strato.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Masking -->
+        <section class="content-section" id="masking">
+            <div class="container">
+                <h2 class="section-title fade-line">Maschere</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Mask Generation:</strong> crea maschere basate su luminanza, crominanza, rilevamento stelle o tonalità specifiche.</li>
+                    <li class="fade-line"><strong>Manual Masking:</strong> disegna maschere usando poligoni o forme.</li>
+                    <li class="fade-line"><strong>Mask Tools:</strong> inversione, sfocatura e controlli di visibilità overlay.</li>
+                    <li class="fade-line"><strong>Range Selection Masks:</strong> limiti inferiore/superiore con controllo di sfumatura e selezione di limiti collegati per il targeting tonale selettivo.</li>
+                    <li class="fade-line"><strong>Color Masks:</strong> maschere basate su tonalità rosso/arancio/giallo/verde/ciano/blu/viola/magenta con inversione di intervallo opzionale.</li>
+                    <li class="fade-line"><strong>Mask Types:</strong> binaria, Range Selection, Lightness, Chrominance, Star Mask, e flussi di lavoro dedicati di maschera colore.</li>
+                    <li class="fade-line"><strong>Mask Overlay Workflow:</strong> applica, rimuovi, inverti e visualizza overlay di maschere direttamente dal menu della barra degli strumenti e da dialoghi di anteprima.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Image Pipeline -->
+        <section class="content-section" id="image-pipeline">
+            <div class="container">
+                <h2 class="section-title fade-line">Pipeline immagini (preprocessing)</h2>
+                <p class="fade-line">TStar include una pipeline completa per il preprocessing e lo stacking di immagini astronomiche. Segui questi passaggi in ordine: Conversione → Calibrazione → Registrazione → Stacking.</p>
+
+                <h3 class="subsection-title fade-line">Image Calibration</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Master Bias:</strong> rimuove il rumore elettronico di base introdotto dal sensore della fotocamera.</li>
+                    <li class="fade-line"><strong>Master Dark:</strong> rimuove il rumore termico accumulato durante il tempo di esposizione.</li>
+                    <li class="fade-line"><strong>Master Flat:</strong> corregge la vignettatura e l'illuminazione non uniforme sul campo visivo.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Image Registration</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Star Detection:</strong> identifica le stelle luminose in ogni immagine come punti di riferimento.</li>
+                    <li class="fade-line"><strong>Transformation:</strong> calcola traslazione, rotazione e correzioni opzionali di scala.</li>
+                    <li class="fade-line"><strong>Sub-pixel Accuracy:</strong> allinea le immagini con precisione migliore di un singolo pixel per risultati di stacking ottimali.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Image Stacking</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Average:</strong> media semplice di tutti i pixel. Veloce ma sensibile agli outlier.</li>
+                    <li class="fade-line"><strong>Median:</strong> valore mediano dei pixel ordinati. Eccellente reiezione degli outlier.</li>
+                    <li class="fade-line"><strong>Kappa-Sigma:</strong> clipping statistico che rimuove i pixel oltre N deviazioni standard dalla media.</li>
+                    <li class="fade-line"><strong>Winsorized Sigma:</strong> simile al Kappa-Sigma ma sostituisce gli outlier con valori clippati anziché rifiutarli.</li>
+                    <li class="fade-line"><strong>Fast Drizzle Mode:</strong> opzione drizzle accelerata per dataset sotto-campionati.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Utilities & Effects -->
+        <section class="content-section" id="utilities">
+            <div class="container">
+                <h2 class="section-title fade-line">Utilità ed effetti</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Plate Solving:</strong> risoluzione astrometrica nativa + ASTAP per metadati WCS, con flussi di lavoro consapevoli di catalogo/database.</li>
+                    <li class="fade-line"><strong>PixelMath:</strong> potente motore di espressioni per operazioni aritmetiche tra immagini. Supporta variabili come $T, $R, $G, $B.</li>
+                    <li class="fade-line"><strong>Star Analysis:</strong> misura FWHM, eccentricità e altre metriche del profilo stellare.</li>
+                    <li class="fade-line"><strong>Star Halo Removal:</strong> strumento per rilevare e sottrarre gli aloni attorno alle stelle luminose.</li>
+                    <li class="fade-line"><strong>Morphology:</strong> modifica forma e dimensione delle strutture dell'immagine (Erosione, Dilatazione, ecc.).</li>
+                    <li class="fade-line"><strong>Image Annotator:</strong> strumento di annotazione manuale + automatico con overlay di cataloghi e griglia WCS RA/Dec opzionale; supporta l'esportazione con burn-in.</li>
+                    <li class="fade-line"><strong>Image Binning:</strong> riduce le dimensioni dell'immagine combinando pixel adiacenti (1x1, 2x2, 3x3). Utile per migliorare il rapporto segnale/rumore.</li>
+                    <li class="fade-line"><strong>Image Upscale:</strong> ingrandisce immagini con metodi di interpolazione selezionabili (Nearest, Bilinear, Bicubic, Lanczos4). Lanczos4 è raccomandato per la massima qualità.</li>
+                    <li class="fade-line"><strong>CLAHE:</strong> Contrast Limited Adaptive Histogram Equalization per miglioramento del contrasto locale.</li>
+                    <li class="fade-line"><strong>Wavescale HDR:</strong> compressione High Dynamic Range multiscala con decomposizione wavelet.</li>
+                    <li class="fade-line"><strong>Aberration Inspector:</strong> griglia 3×3 per la valutazione della qualità ottica su tutto il campo.</li>
+                    <li class="fade-line"><strong>Blink Comparator:</strong> alternanza visiva rapida tra due viste per verifiche di registrazione/rumore/dettaglio.</li>
+                    <li class="fade-line"><strong>Correction Brush:</strong> rimozione interattiva di artefatti con Content-Aware o campionamento mediano standard.</li>
+                    <li class="fade-line"><strong>Rotate & Crop:</strong> ritaglio di precisione con vincoli di aspect ratio e supporto batch.</li>
+                    <li class="fade-line"><strong>RAW to FITS Converter:</strong> conversione batch di file RAW delle fotocamere (Canon, Nikon, Sony, ecc.) in FITS.</li>
+                    <li class="fade-line"><strong>FITS Header Editor:</strong> visualizzazione e modifica dei metadati FITS.</li>
+                    <li class="fade-line"><strong>RAW Editor:</strong> controlli luce/colore in stile Lightroom per lo sviluppo delle immagini.</li>
+                    <li class="fade-line"><strong>AstroSpike:</strong> genera spike di diffrazione artificiali per effetto estetico.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Workspace & Views -->
+        <section class="content-section" id="workspace">
+            <div class="container">
+                <h2 class="section-title fade-line">Workspace e viste</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Workspace Projects:</strong> directory di lavoro per progetto, persistenza dello stato e progetti recenti.</li>
+                    <li class="fade-line"><strong>Aspect Ratio Aware Windows:</strong> le nuove viste si aprono con le proporzioni native dell'immagine.</li>
+                    <li class="fade-line"><strong>Tiling Modes:</strong> affiancamento di tutte le viste (griglia, orizzontale, verticale).</li>
+                    <li class="fade-line"><strong>Collapsed View Previews:</strong> miniature nel pannello destro per finestre minimizzate/ridotte.</li>
+                    <li class="fade-line"><strong>Hide Minimized Views Toggle:</strong> mantiene il workspace pulito preservando l'accesso rapido.</li>
+                    <li class="fade-line"><strong>Cursor Magnifier:</strong> lente d'ingrandimento al cursore per controlli precisi di fuoco e dettaglio.</li>
+                    <li class="fade-line"><strong>Display Transform Modes:</strong> Linear, Auto Stretch, Histogram, ArcSinh, Square Root, Logarithmic display modes con opzione 24-bit ad alta precisione.</li>
+                    <li class="fade-line"><strong>Display Controls in Toolbar:</strong> controllo collegamento RGB/unlink, visualizzazione canale (RGB/R/G/B), inversione colori, visualizzazione false color, burn-display-to-buffer.</li>
+                    <li class="fade-line"><strong>AutoStretch Target Median:</strong> preset rapidi per il comportamento di stretching della visualizzazione.</li>
+                    <li class="fade-line"><strong>Linked Views:</strong> sincronizzazione opzionale di zoom/pan tra finestre di immagini aperte.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Scripting -->
+        <section class="content-section" id="scripting">
+            <div class="container">
+                <h2 class="section-title fade-line">Scripting e automazione</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>TStar Scripts:</strong> flussi di lavoro di elaborazione integrati per attività comuni. Esplora e visualizza l'anteprima prima dell'esecuzione.</li>
+                    <li class="fade-line"><strong>Script Runner:</strong> scrivi ed esegui script TStar personalizzati (.tss) per automazione complessa multi-step con variabili parametrizzabili.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Credits -->
+        <section class="content-section" id="credits">
+            <div class="container">
+                <h2 class="section-title fade-line">Crediti e riconoscimenti</h2>
+                <p class="fade-line">TStar © 2026 Fabio Tempera — Licenza MIT.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Qt Framework:</strong> per il motore UI.</li>
+                    <li class="fade-line"><strong>CFITSIO:</strong> per la gestione dei file FITS.</li>
+                    <li class="fade-line"><strong>OpenCV:</strong> per gli internals di elaborazione immagini.</li>
+                    <li class="fade-line"><strong>CCfits:</strong> per i wrapper C++ di FITS.</li>
+                </ul>
+                <p class="fade-line"><strong>Contributors:</strong> Tim Dicke (test macOS), Miroslav Bakoš (test Windows).</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="images/Logo.webp" alt="TStar Logo" width="32" height="32" loading="lazy">
+                <span>TStar</span>
+            </div>
+            <nav class="footer-nav">
+                <a href="index.html">Home</a>
+                <a href="tutorials.html">Tutorials</a>
+                <a href="https://github.com/Ft2801/TStar/releases" target="_blank" rel="noopener noreferrer">Download</a>
+                <a href="https://github.com/Ft2801/TStar" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+            <p class="footer-copy">© 2026 Fabio Tempera — TStar Astronomy Software. Licenza MIT.</p>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

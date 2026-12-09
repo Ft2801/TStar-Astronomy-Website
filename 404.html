@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="9-BXZmG4fmiha2tDLhSlW_gI8XIvoNpyeNT2-x5YxdE" />
+    <title>404 — Page Not Found | TStar Astronomy Software</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/webp" href="images/Logo.webp">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Playfair Display', Georgia, serif;
+            background: #0a0e17;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+        .error-container { max-width: 520px; }
+        .error-logo {
+            width: 80px; height: 80px;
+            margin: 0 auto 24px;
+            filter: drop-shadow(0 4px 20px rgba(74,158,255,0.3));
+        }
+        .error-code {
+            font-size: 6rem; font-weight: 900; letter-spacing: 8px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0c8ff 50%, #4a9eff 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 8px;
+        }
+        .error-title { font-size: 1.5rem; color: #c0c8d8; margin-bottom: 16px; }
+        .error-text { font-size: 1rem; color: #6b7a90; margin-bottom: 32px; line-height: 1.6; }
+        .error-btn {
+            display: inline-block; padding: 14px 36px; border-radius: 8px;
+            background: #4a9eff; color: #0a0e17; font-family: 'Playfair Display', serif;
+            font-size: 1rem; font-weight: 600; letter-spacing: 1px; text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .error-btn:hover {
+            background: #6bb3ff; transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(74,158,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <img src="images/Logo.webp" alt="TStar Logo" class="error-logo">
+        <div class="error-code">404</div>
+        <h1 class="error-title">Pagina non trovata</h1>
+        <p class="error-text">La pagina che stai cercando non esiste o è stata spostata. Come una stella troppo debole per essere risolta.</p>
+        <a href="index.html" class="error-btn">Torna alla Home</a>
+    </div>
+</body>
+</html>

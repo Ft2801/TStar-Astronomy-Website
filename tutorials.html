@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="9-BXZmG4fmiha2tDLhSlW_gI8XIvoNpyeNT2-x5YxdE" />
+    <title>TStar Astronomy Software - Tutorials & Guide</title>
+
+    <!-- SEO Meta -->
+    <meta name="description" content="Complete tutorials and documentation for TStar astronomy software. Learn every tool: stretching, color calibration, AI processing, plate solving, stacking, masking, scripting and more.">
+    <meta name="keywords" content="TStar tutorial, tstar astronomy guide, tstar software guide, astrophotography tutorial, FITS processing guide, plate solving tutorial, color calibration astrophotography, image stacking guide, TStar help, tstar documentation, tstar fabio tempera, tstar astronomia tutorial, software astronomico guida, tstar astronomy software tutorial">
+    <meta name="author" content="Fabio Tempera">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ft2801.github.io/TStar-Astronomy-Website/tutorials.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="TStar Astronomy Software - Tutorials & Guide">
+    <meta property="og:description" content="Detailed tutorials for every TStar tool and feature. Master astrophotography processing.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ft2801.github.io/TStar-Astronomy-Website/tutorials.html">
+    <meta property="og:image" content="https://ft2801.github.io/TStar-Astronomy-Website/images/nebula-bg.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Preload -->
+    <link rel="preload" href="images/nebula-bg.webp" as="image">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="images/Logo.webp">
+    <link rel="apple-touch-icon" href="images/Logo.webp">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0e17">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-spinner"></div>
+            <div class="preloader-text">Caricamento...</div>
+        </div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <!-- HEADER -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="header-logo">
+                <img src="images/Logo.webp" alt="TStar Logo" width="40" height="40">
+                <span>TStar</span>
+            </a>
+            <nav class="header-nav" id="header-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="tutorials.html" class="nav-link active">Tutorials</a>
+                <a href="https://github.com/Ft2801/TStar/releases" class="nav-link btn-download" target="_blank" rel="noopener noreferrer">Download</a>
+            </nav>
+            <div class="header-actions">
+                <button class="search-toggle" id="search-toggle" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <div class="search-input-wrap">
+                <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Cerca strumenti, feature, tutorial..." autocomplete="off">
+                <button class="search-close" id="search-close" aria-label="Close search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Tutorials</h1>
+            <p class="hero-subtitle">Guida completa a tutti gli strumenti di TStar</p>
+        </div>
+    </section>
+
+    <!-- TUTORIALS CONTENT -->
+    <main class="main-content tutorials-page">
+
+        <!-- TOC -->
+        <section class="content-section" id="toc">
+            <div class="container">
+                <h2 class="section-title fade-line">Indice dei contenuti</h2>
+                <nav class="toc-nav">
+                    <ol class="toc-list">
+                        <li class="fade-line"><a href="#tut-getting-started">Per iniziare</a></li>
+                        <li class="fade-line"><a href="#tut-workspace">Workspace Projects</a></li>
+                        <li class="fade-line"><a href="#tut-navigation">Controlli di navigazione</a></li>
+                        <li class="fade-line"><a href="#tut-display-modes">Modalità di visualizzazione</a></li>
+                        <li class="fade-line"><a href="#tut-stretch-tools">Strumenti di stretching</a></li>
+                        <li class="fade-line"><a href="#tut-color-management">Gestione del colore</a></li>
+                        <li class="fade-line"><a href="#tut-ai-processing">Elaborazione AI</a></li>
+                        <li class="fade-line"><a href="#tut-image-pipeline">Pipeline immagini</a></li>
+                        <li class="fade-line"><a href="#tut-channel-ops">Operazioni sui canali</a></li>
+                        <li class="fade-line"><a href="#tut-masks">Maschere</a></li>
+                        <li class="fade-line"><a href="#tut-utilities">Utilità</a></li>
+                        <li class="fade-line"><a href="#tut-effects">Effetti</a></li>
+                        <li class="fade-line"><a href="#tut-scripting">Scripting e automazione</a></li>
+                        <li class="fade-line"><a href="#tut-shortcuts">Scorciatoie da tastiera</a></li>
+                        <li class="fade-line"><a href="#tut-tips">Consigli e buone pratiche</a></li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Getting Started -->
+        <section class="content-section" id="tut-getting-started">
+            <div class="container">
+                <h2 class="section-title fade-line">Per iniziare</h2>
+                
+                <h3 class="subsection-title fade-line">Formati supportati</h3>
+                <p class="fade-line"><strong>Lettura:</strong> FITS/FIT, XISF, TIFF/TIF, PNG, JPG/JPEG, BMP, e oltre 20 formati RAW nativi di fotocamera (CR2/CR3/CRW per Canon, NEF/NRW per Nikon, ARW per Sony, DNG, ORF/ORI per Olympus, RW2 per Panasonic, RAF per Fujifilm, PEF/PTX per Pentax, ed altri).</p>
+                <p class="fade-line"><strong>Salvataggio:</strong> FITS, XISF, TIFF, PNG, JPG con profondità di bit 8/16/32-bit interi e 32-bit float per i formati scientifici.</p>
+                <p class="fade-line"><strong>Multi-immagine:</strong> I file FITS multi-extension e XISF multi-immagine sono supportati con caricamento per-extension/immagine.</p>
+
+                <h3 class="subsection-title fade-line">Apertura di immagini</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Apri singola:</strong> Clicca Apri (File menu o Toolbar) oppure premi <code>Ctrl+O</code>, seleziona file e fai clic su Apri.</li>
+                    <li class="fade-line"><strong>Apri multiple:</strong> Seleziona più file nella dialog (Ctrl+Click, Shift+Click) per caricarli in parallelo.</li>
+                    <li class="fade-line"><strong>Drag & Drop:</strong> Trascina i file direttamente sulla finestra di TStar per aprirli rapidamente.</li>
+                    <li class="fade-line"><strong>Caricamento in background:</strong> l'import avviene senza bloccare completamente l'interfaccia, con progress feedback in UI.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Salvataggio di immagini</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Salva:</strong> Clicca Salva (Toolbar o Ctrl+S), scegli formato e profondità di bit nella dialog opzioni.</li>
+                    <li class="fade-line"><strong>Salva con nome:</strong> File > Salva con nome per cambiare percorso/nome.</li>
+                    <li class="fade-line"><strong>Opzioni di salvataggio:</strong>
+                        <ul>
+                            <li>Formato: FITS/XISF/TIFF/PNG/JPG (auto-selezionato dall'estensione)</li>
+                            <li>Profondità bit: 32-float, 32-int, 16-int, 8-int (formato-dipendente)</li>
+                            <li>Burn Annotations: Se abilitate nel Image Annotator, le annotazioni vengono bruciate nell'immagine salvata</li>
+                        </ul>
+                    </li>
+                    <li class="fade-line"><strong>Preservazione metadati:</strong> FITS mantiene l'header completo, XISF preserva proprietà e ICC profile, TIFF è minimale, PNG/JPG non hanno preservazione header.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Navigazione di base</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Zoom In/Out:</strong> Rotella del mouse oppure <code>Ctrl +</code> e <code>Ctrl -</code>.</li>
+                    <li class="fade-line"><strong>Pan:</strong> Clicca e trascina per spostarti sull'immagine (modalità Pan/Zoom di default).</li>
+                    <li class="fade-line"><strong>Fit to Window:</strong> Premi <code>Ctrl+0</code> per adattare l'immagine alla finestra.</li>
+                    <li class="fade-line"><strong>1:1 Zoom:</strong> Clicca il pulsante 1:1 per lo zoom al 100% (1 pixel = 1 pixel display).</li>
+                    <li class="fade-line"><strong>Undo/Redo:</strong> <code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code> per annullare/ripristinare.</li>
+                    <li class="fade-line"><strong>Magnifier Loupe:</strong> lente di ispezione locale per controlli di dettaglio.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Workspace Projects -->
+        <section class="content-section" id="tut-workspace">
+            <div class="container">
+                <h2 class="section-title fade-line">Workspace Projects</h2>
+                <p class="fade-line">Organizza il flusso di lavoro con Workspace Projects. Ogni progetto mantiene directory dedicata e stato sessione salvabile in file progetto.</p>
+
+                <h3 class="subsection-title fade-line">Creare un nuovo progetto</h3>
+                <ul class="feature-list">
+                    <li class="fade-line">Clicca <code>File > New Project...</code> nel menu o nel toolbar (icona cartella con +).</li>
+                    <li class="fade-line">Scegli nome progetto e directory di lavoro.</li>
+                    <li class="fade-line">Il progetto diventa attivo e la sua directory diventa il working directory per File > Open/Save.</li>
+                    <li class="fade-line">Lo stato del progetto viene salvato in file <code>.tsproj</code>.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Aprire un progetto esistente</h3>
+                <ul class="feature-list">
+                    <li class="fade-line">Clicca <code>File > Open Project...</code> e seleziona il file <code>.tsproj</code>.</li>
+                    <li class="fade-line">Oppure usa il menu Project Manager nella sidebar sinistra per accesso rapido.</li>
+                    <li class="fade-line">Usa <code>File > Recent Projects</code> per progetti aperti recentemente (con timestamp).</li>
+                    <li class="fade-line">Alla riapertura vengono ripristinate le principali informazioni di workspace.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Vantaggi del workspace projects</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Isolamento:</strong> Sessioni separate per diversi target (Andromeda imaging, Orione narrowband, etc.).</li>
+                    <li class="fade-line"><strong>Organizzazione:</strong> Light frames, master calibration (bias/dark/flat), e output elaborati in una struttura coerente.</li>
+                    <li class="fade-line"><strong>Workflow awareness:</strong> Script e operazioni batch mantengono consapevolezza dei percorsi specifici del progetto.</li>
+                    <li class="fade-line"><strong>Portabilità:</strong> possibilità di trasferire il file progetto e relativi dati.</li>
+                    <li class="fade-line"><strong>State persistence:</strong> il progetto conserva stato operativo tra sessioni.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Lavorare con workspace projects</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Un progetto alla volta:</strong> Solo un progetto può essere attivo. Chiudere un progetto resetta la working directory ad AppData.</li>
+                    <li class="fade-line"><strong>Salva stato:</strong> Lo stato è preservato automaticamente quando chiudi il progetto o TStar. Usa <code>File > Save Workspace Project</code> (<code>Ctrl+S</code>) per save esplicito.</li>
+                    <li class="fade-line"><strong>Project info nella UI:</strong> Il titolo della finestra mostra il nome progetto corrente e il percorso directory nella statusbar.</li>
+                    <li class="fade-line"><strong>Chiusura:</strong> Usa <code>File > Close Project</code> per disattivare il progetto corrente. Opzione delete project disponibile nel Project Manager.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Struttura directory suggerita</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><code>/Light/</code> - Raw light frames</li>
+                    <li class="fade-line"><code>/Dark/</code> - Dark calibration frames</li>
+                    <li class="fade-line"><code>/Flat/</code> - Flat field frames</li>
+                    <li class="fade-line"><code>/Bias/</code> - Bias frames (se usati)</li>
+                    <li class="fade-line"><code>/Processed/</code> - Output elaborati, stacked frames</li>
+                    <li class="fade-line"><code>/Scripts/</code> - Script customizzati (.tss format)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <section class="content-section" id="tut-navigation">
+            <div class="container">
+                <h2 class="section-title fade-line">Controlli di navigazione</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Zoom In/Out:</strong> Rotella del mouse oppure <code>Ctrl +</code> e <code>Ctrl -</code>.</li>
+                    <li class="fade-line"><strong>Pan:</strong> Clicca e trascina in modalità Pan/Zoom (default).</li>
+                    <li class="fade-line"><strong>Fit to Window:</strong> Premi <code>Ctrl+0</code> per adattare l'immagine alla finestra.</li>
+                    <li class="fade-line"><strong>1:1 Zoom:</strong> Clicca il pulsante 1:1 per zoom esatto al 100%.</li>
+                    <li class="fade-line"><strong>Undo/Redo:</strong> <code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code>.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Gestione viste multiple</h3>
+                <ul class="feature-list">
+                    <li class="fade-line">Apri più viste di immagini in finestre indipendenti con aspect ratio preservato.</li>
+                    <li class="fade-line">Affianca automaticamente (griglia, verticale, orizzontale) per analisi fianco a fianco.</li>
+                    <li class="fade-line">Riduci (shade) le viste alle barre del titolo e monitora dal pannello di anteprima laterale destro.</li>
+                    <li class="fade-line">Nascondi opzionalmente le viste minimizzate dal workspace mantenendo accesso rapido.</li>
+                    <li class="fade-line">Usa la lente d'ingrandimento (loupe 50×50 pixel con zoom 4×) per controlli precisi di fuoco.</li>
+                    <li class="fade-line"><strong>Linked Views:</strong> Abilita sincronizzazione zoom/pan tra viste aperte tramite View menu.</li>
+                    <li class="fade-line"><strong>Shift+Resize:</strong> Crea una nuova vista di crop dal rettangolo selezionato.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Sidebar panels</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Console Dock (Left):</strong> Log di elaborazione e messaggi di progress.</li>
+                    <li class="fade-line"><strong>Header Panel (Left):</strong> Visualizza FITS metadata (parole chiave, WCS, exposure, temperatura CCD, ecc.).</li>
+                    <li class="fade-line"><strong>History Panel (Left):</strong> Timeline visuale di undo/redo operations.</li>
+                    <li class="fade-line"><strong>Right Sidebar:</strong> Thumbnail carousel delle viste minimizzate per attivazione rapida.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Display Modes -->
+        <section class="content-section" id="tut-display-modes">
+            <div class="container">
+                <h2 class="section-title fade-line">Modalità di visualizzazione</h2>
+                <p class="fade-line">Usa il menu a tendina Display Mode nella barra degli strumenti (combo box) per trasformare dati lineari grezzi in visualizzazione ottimale. Ogni modalità applica una diversa curva di trasferimento del segnale (STF) in tempo reale.</p>
+                
+                <h3 class="subsection-title fade-line">Linear</h3>
+                <p class="fade-line">Visualizzazione diretta senza trasformazione. Valori pixel grezzi (0.0-1.0 range normalizzato) mappati direttamente ai livelli display. Contrasto tipicamente molto basso, utile per ispezionare dato grezzo.</p>
+
+                <h3 class="subsection-title fade-line">Auto Stretch (Statistico)</h3>
+                <p class="fade-line">Stretch automatico basato su mediana e MAD (Mean Absolute Deviation). Ideale per anteprime rapide:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Target Median preset:</strong> 0.10, 0.15, 0.20, 0.25 (default), 0.30, 0.35, 0.40, 0.50 - controlla luminosità visualizzazione.</li>
+                    <li class="fade-line"><strong>RGB Link:</strong> Se abilitato (icona linked), tutti i canali usano statistiche globali. Se disabilitato (unlinked), ogni canale usa proprie statistiche per stretch indipendente.</li>
+                    <li class="fade-line"><strong>Black Point Clipping:</strong> Nero clippato a 5σ sotto mediana (default configurabile).</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Histogram (Equalizzazione Istogramma)</h3>
+                <p class="fade-line">Equalizzazione istogramma classica. Distribuisce valori pixel uniformemente sull'intervallo display, aumentando contrasto generale. Utile per immagini a scarso contrasto con distribuzione pixel ben definita. Accedi a <code>Process > Stretch Tools > Histogram Transformation</code> per controllo preciso (ombre/mezzitoni/alte luci).</p>
+
+                <h3 class="subsection-title fade-line">ArcSinh (Inverse Hyperbolic Sine)</h3>
+                <p class="fade-line">Stretch non lineare che comprime alte luci mantenendo colore stellare naturale. Formula: f(x) = asinh(x × stretchFactor) / asinh(stretchFactor). Eccellente per deep-sky con stelle brillanti + nebulae deboli. Accesso a <code>Process > Stretch Tools > ArcSinh Stretch</code> per parametri regolabili (Stretch Factor, Black Point, Human Luminance).</p>
+
+                <h3 class="subsection-title fade-line">Square Root</h3>
+                <p class="fade-line">Stretch sqrt(x). Meno aggressivo di Log, contrasto moderato con preservazione colore discreta.</p>
+
+                <h3 class="subsection-title fade-line">Logarithmic</h3>
+                <p class="fade-line">Stretch logaritmico log(x + 1). Molto aggressivo, comprime strutture deboli e espande alte luci. Utile per immagini altissimo range dinamico.</p>
+
+                <h3 class="subsection-title fade-line">24-bit High-Precision Display</h3>
+                <p class="fade-line">Abilitabile nelle Settings per gradienti più fluidi e banding ridotto. Usa calcoli virgola mobile ad alta precisione anziché binning istogramma 16-bit standard. Riduce banding visibile in auto-stretched preview, specialmente nei cieli gradienti.</p>
+
+                <h3 class="subsection-title fade-line">Display Controls nella Toolbar</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>RGB Link Toggle:</strong> Icone linked/unlinked determinano se canali usano statistiche identiche (linked) o indipendenti (unlinked).</li>
+                    <li class="fade-line"><strong>Channel View Menu:</strong> RGB (tutti canali), R (rosso solo), G (verde solo), B (blu solo) - inspeziona canali individuali per diagnosi qualità.</li>
+                    <li class="fade-line"><strong>Invert Toggle:</strong> Inverte tutti pixel (0→1, 1→0). Utile per negativi.</li>
+                    <li class="fade-line"><strong>False Color Toggle:</strong> Abilita pseudo-color visualization per ispezionare dettagli deboli.</li>
+                    <li class="fade-line"><strong>Burn Display Button:</strong> Applica trasformazione visualizzazione corrente PERMANENTEMENTE al buffer immagine. Dopo burn, visualizzazione ritorna a Linear ma dati sono modificati.</li>
+                    <li class="fade-line"><strong>AutoStretch Target Median Menu:</strong> preset rapidi per regolare la luminosità dell'auto-stretch.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Stretch Tools -->
+        <section class="content-section" id="tut-stretch-tools">
+            <div class="container">
+                <h2 class="section-title fade-line">Strumenti di stretching</h2>
+                <p class="fade-line">Accedi a tutti gli stretch tools via <code>Process > Stretch Tools</code> submenu. Ogni tool offre parametri regolabili per trasformare dati lineari grezzi in immagini visualizzabili.</p>
+
+                <h3 class="subsection-title fade-line">Auto Stretch (Statistical)</h3>
+                <p class="fade-line">Applica automaticamente stretch basato su analisi statistica (mediana + MAD). Ideale per anteprime rapide dei dati lineari. Parametri:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Target Median:</strong> 0-1, default 0.25. Controlla luminosità visualizzazione.</li>
+                    <li class="fade-line"><strong>Linked Channels:</strong> Abilita per statistiche globali, disabilita per stretch per-canale.</li>
+                    <li class="fade-line"><strong>Normalize:</strong> Normalizza a max dopo stretch.</li>
+                    <li class="fade-line"><strong>Black Point Sigma:</strong> Clipping threshold in σ deviazioni standard (default 5).</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">GHS (Generalized Hyperbolic Stretch)</h3>
+                <p class="fade-line">Strumento stretch avanzato con controllo indipendente di ombre, mezzitoni e alte luci. Modello iperbolicogeneralizzato con protezione ombre/alte luci selettiva. Accedi via <code>Process > Stretch Tools > GHS</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Histogram View Controls:</strong> Zoom buttons (1-100×, default 1×), Grid toggle (default checked), Curve overlay toggle (default checked), Channel toggles R/G/B (default tutte spuntate), Log scale checkbox (default unchecked).</li>
+                    <li class="fade-line"><strong>Stretch Mode Combobox:</strong> Opzioni: "Generalized Hyperbolic Stretch" (default), "Inverse GHS", "ArcSinh Stretch", "Inverse ArcSinh". Seleziona la famiglia di stretch.</li>
+                    <li class="fade-line"><strong>Color Mode Combobox:</strong> Opzioni: "RGB (Independent)" (default), "Human Weighted Luminance", "Even Weighted Luminance", "Saturation". Applica stretch a canali indipendenti o  formula luminanza ponderata.</li>
+                    <li class="fade-line"><strong>D (Stretch) Spinbox+Slider:</strong> Range 0-10 (step 0.01), default 0. Fattore di stretch (iperbolicità). 0=nessuno, aumenta per più stretch.</li>
+                    <li class="fade-line"><strong>B (Intensity) Spinbox+Slider:</strong> Range -5 a 15 (step 0.01), default 0. Aggiustamento intensità locale (contrasto). Negative=darker, positive=brighter.</li>
+                    <li class="fade-line"><strong>SP (Symmetry Point) Spinbox+Slider:</strong> Range 0-1 (step 0.001, 4 decimali), default 0. Punto di simmetria dello stretch. 0=ombre dominanti, 0.5=neutrale, 1=alteluci dominanti.</li>
+                    <li class="fade-line"><strong>LP (Shadow/Low Protection) Spinbox+Slider:</strong> Range 0-1 (step 0.001, 4 decimali), default 0. Protezione ombre dal clipping. 0=nessuna, 1=piena protezione.</li>
+                    <li class="fade-line"><strong>HP (Highlight/High Protection) Spinbox+Slider:</strong> Range 0-1 (step 0.001, 4 decimali), default 1. Protezione alte luci dal clipping. 0=nessuna, 1=piena protezione (default massima).</li>
+                    <li class="fade-line"><strong>BP (Black Point) Spinbox+Slider:</strong> Range 0-0.3 (step 0.0001, 5 decimali), default 0. Offset clipping nero pre-stretch. Aumenta per nascondere rumore in ombre.</li>
+                    <li class="fade-line"><strong>Clip Mode Combobox:</strong> Opzioni: "Clip" (default), "Rescale", "RGB Blend", "Global rescale". Come gestire valori fuori range 0-1 dopo stretch.</li>
+                    <li class="fade-line"><strong>Preview Checkbox:</strong> Default checked. Anteprima live dello stretch.</li>
+                    <li class="fade-line"><strong>Logarithmic Histogram Checkbox:</strong> Default unchecked. Mostra istogramma in scala logaritmica (utile per esaminare code deboli).</li>
+                    <li class="fade-line"><strong>Clipping Labels:</strong> Label "Low Clipping: X%" e "High Clipping: X%" mostrano percentuale pixel tagliati alle estremità dopo stretch.</li>
+                    <li class="fade-line"><strong>Reset Button:</strong> Azzera tutti i parametri a default.</li>
+                    <li class="fade-line"><strong>Apply Button:</strong> Applica GHS transformation.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Curves Transformation</h3>
+                <p class="fade-line">Interactive spline-based curve adjustment. Regola curve tonali per ogni canale RGB indipendentemente o insieme con visualizzazione istogramma real-time.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Histogram View Controls:</strong> Log checkbox (default unchecked - scala lineare), Grid checkbox (default checked - griglia overlay), Channel toggles R/G/B (default tutte spuntate).</li>
+                    <li class="fade-line"><strong>Curve Editor (Interactive Graph):</strong> Click nel grafico per aggiungere control point, drag per muovere, right-click per cancellare. Istogramma auto 1024-bin display sotto. Curve spline interpolazione tra punti.</li>
+                    <li class="fade-line"><strong>Point Stats Label:</strong> Mostra coordinate (x, y) del punto attuale selezionato per inputs precisi.</li>
+                    <li class="fade-line"><strong>Preview Checkbox:</strong> Default checked. Anteprima live della curva.</li>
+                    <li class="fade-line"><strong>Reset Button:</strong> Azzera curva a diagonale lineare (identità: nessun cambiamento).</li>
+                    <li class="fade-line"><strong>Apply Button:</strong> Applica curve transformation.</li>
+                    <li class="fade-line"><strong>Cancel Button:</strong> Chiude senza applicare.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Histogram Transformation</h3>
+                <p class="fade-line">Stretch manuale dell'istogramma con controlli precisi per ombre, mezzitoni e alte luci (sistema Levels-style). Anteprima in tempo reale con statistiche clipping.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Histogram View Controls:</strong> Zoom buttons (1-100×, default 1×), Reset Zoom (1:1), Channel toggles R/G/B (default tutte spuntate). Display istogramma auto-aggiornato.</li>
+                    <li class="fade-line"><strong>Shadows Spinbox+Slider:</strong> Range 0-1 (7 decimali precision), default 0. Punto ombre (input level sinistro). Muovi il nero.</li>
+                    <li class="fade-line"><strong>Midtones Spinbox+Slider:</strong> Range 0.0001-0.9999 (7 decimali), default 0.5. Gamma midtone. Influenza  mezzitoni senza alterare ombre/alte luci.</li>
+                    <li class="fade-line"><strong>Highlights Spinbox+Slider:</strong> Range 0-1 (7 decimali), default 1. Punto alte luci (input level destro). Muovi il bianco.</li>
+                    <li class="fade-line"><strong>Auto Stretch Button:</strong> Calcola automaticamente optimal shadows/midtones/highlights dai dati immagine (ignora manuale).</li>
+                    <li class="fade-line"><strong>Clipping Labels:</strong> Mostra "Low Clipping: X%" e "High Clipping: X%" - percentuale pixel tagliati a nero/bianco.</li>
+                    <li class="fade-line"><strong>Preview Checkbox:</strong> Default checked. Anteprima live dello stretch.</li>
+                    <li class="fade-line"><strong>Reset Button:</strong> Riporta shadows=0, midtones=0.5, highlights=1 (linear).</li>
+                    <li class="fade-line"><strong>Apply Button:</strong> Applica histogram stretch.</li>
+                    <li class="fade-line"><strong>Cancel Button:</strong> Chiude senza applicare.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">ArcSinh Stretch</h3>
+                <p class="fade-line">Stretch specializzato formula ArcSinh che preserva colore stellare aumentando contrasto dolcemente. Accedi via <code>Process > Stretch Tools > ArcSinh Stretch</code>. Formula: f(x) = asinh(x × factor) / asinh(factor).</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Stretch Factor Spinbox+Slider:</strong> Range 0-1000 (0.1 precision), default 0. Non-linearità. Aumenta per massimo effetto delle regioni scure.</li>
+                    <li class="fade-line"><strong>Black Point Spinbox+Slider:</strong> Range 0-0.20 (5 decimali precision, 0.00001 step), default 0. Costante sottratta dall'immagine pre-stretch (noise floor).</li>
+                    <li class="fade-line"><strong>Human-Weighted Luminance Checkbox:</strong> Default checked. Se spuntato, usa Rec.709 luminosa efficienza occhio umano per immagini colore; se no, usa luminanza lineare pura.</li>
+                    <li class="fade-line"><strong>Preview Checkbox:</strong> Default checked. Anteprima live.</li>
+                    <li class="fade-line"><strong>Clipping Labels:</strong> Mostra "Low Clipping: X%" e "High Clipping: X%" della curva output.</li>
+                    <li class="fade-line"><strong>Reset Button:</strong> Azzera stretch factor=0, black point=0.</li>
+                    <li class="fade-line"><strong>Apply Button:</strong> Applica arcsinh stretch.</li>
+                    <li class="fade-line"><strong>Cancel Button:</strong> Chiude senza applicare.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Star Stretch</h3>
+                <p class="fade-line">Tool specializzato per stretching stelle preservando colore e dimensione. Parametri:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Stretch Amount:</strong> Controlla espansione non lineare stelle.</li>
+                    <li class="fade-line"><strong>Color Boost:</strong> Aumenta saturazione cromatica specificamente per stelle.</li>
+                    <li class="fade-line"><strong>SCNR Optional:</strong> Rimozione rumore verde durante stretch.</li>
+                    <li class="fade-line"><strong>Star Mask Usage:</strong> Funziona ottimamente con star masks applicate per preservare colori nebula.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Advanced Stretch Parameters (Stretch Dialog)</h3>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Curves Boost (S-Curve):</strong> Applica S-curve enhancement (0-1 strength).</li>
+                    <li class="fade-line"><strong>HDR Compression:</strong> Highlight compression (0-1 intensity, knee 0-1).</li>
+                    <li class="fade-line"><strong>Luminance-Only Mode:</strong> Preserva saturazione durante stretch (Rec.709/601/2020 color space).</li>
+                    <li class="fade-line"><strong>High-Range Mode (VeraLux-style):</strong> HDR rescaling con pedestal, soft/hard ceiling percentiles, softclip rolloff.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Color Management -->
+        <section class="content-section" id="tut-color-management">
+            <div class="container">
+                <h2 class="section-title fade-line">Gestione del colore</h2>
+                <p class="fade-line">Accedi ai tool colore via <code>Process > Color Management</code>. Questi tool regolano bilanciamento cromatico, rimozione gradienti e dominanti.</p>
+
+                <h3 class="subsection-title fade-line">Auto Background Extraction (ABE)</h3>
+                <p class="fade-line"><strong>Rimuove gradienti e inquinamento luminoso con modello polinomiale/RBF:</strong> Accedi via <code>Process > Color Management > Auto Background Extraction</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Workflow:</strong> Disegna poligoni nel viewer per selezionare regioni di background puro (da escludere dal modello).</li>
+                    <li class="fade-line"><strong>Degree Spinbox:</strong> Range 0-6, default 2. Grado polinomiale del modello (complessità). 0=costante, 2-3=quadratico (default), 6=molto complesso.</li>
+                    <li class="fade-line"><strong>Samples Spinbox:</strong> Range 10-10000, default 100. Numero di punti campionati per il fit del modello.</li>
+                    <li class="fade-line"><strong>Downsample Spinbox:</strong> Range 1-16, default 4. Fattore downsampling per velocità (1=no downsampling, 4=4x veloce, minore qualità).</li>
+                    <li class="fade-line"><strong>Patch Size Spinbox:</strong> Range 5-151 (step 2), default 15. Kernel size in pixel per calcolo mediana attorno punti campionati.</li>
+                    <li class="fade-line"><strong>Enable RBF Checkbox:</strong> Default checked. Se spuntato, usa Radial Basis Functions per interpolazione; se no, usa polinomiale puro.</li>
+                    <li class="fade-line"><strong>RBF Smooth Spinbox:</strong> Range 0.01-10.0 (step 0.1), default 1.0. Parametro smoothing per RBF (solo se "Enable RBF" è checked).</li>
+                    <li class="fade-line"><strong>Normalize Background Checkbox:</strong> Default checked. Se spuntato, allinea i background dei canali RGB allo stesso livello (ATTENZIONE: distrugge PCC se già applicato).</li>
+                    <li class="fade-line"><strong>Result = Background Model Checkbox:</strong> Default unchecked. Se spuntato, output è solo il modello di background anziché l'immagine corretta.</li>
+                    <li class="fade-line"><strong>Clear Selections Button:</strong> Cancella tutti i poligoni disegnati.</li>
+                    <li class="fade-line"><strong>Apply Button:</strong> Esegue ABE.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Catalog Background Extraction (CBE)</h3>
+                <p class="fade-line"><strong>Estrazione background via reference survey catalogo HiPS (PanSTARRS, DSS2, unWISE):</strong> Accedi via <code>Process > Color Management > Catalog Background Extraction</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Requirements:</strong> Immagine DEVE essere plate-solved (WCS metadata obbligatori).</li>
+                    <li class="fade-line"><strong>HiPS Survey Combobox:</strong> Opzioni: "PanSTARRS DR1 (Color)" (RGB composito), "DSS2 Red (Optical)" (default, red filter), "unWISE (Infrared)" (infrarosso). Seleziona survey reference per rimozione background.</li>
+                    <li class="fade-line"><strong>Smoothing Scale Spinbox:</strong> Range 16-1024 px (step 16), default 128 px. Sigma Gaussiana per estrazione background. Più grande = background smooth, meno dettagli persi.</li>
+                    <li class="fade-line"><strong>Protect Stars (Morphological Filter) Checkbox:</strong> Default checked. Se spuntato, applica apertura morfologica per prevenir stelle brillanti dal bias gradiente. Disabilita se stelle non sono problema.</li>
+                    <li class="fade-line"><strong>Output Background Map Checkbox:</strong> Default unchecked. Se spuntato, output è solo la gradient map computed anziché immagine corretta.</li>
+                    <li class="fade-line"><strong>Clear Cache Button:</strong> Elimina tutte le immagini HiPS reference cached (liberaspace disco).</li>
+                    <li class="fade-line"><strong>Apply Button:</strong> Esegue catalog background extraction (richiede download HiPS da internet).</li>
+                    <li class="fade-line"><strong>Close Button:</strong> Chiude dialog.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Photometric Color Calibration (PCC)</h3>
+                <p class="fade-line"><strong>Calibra colori usando catalogo stellare reference (Gaia/APASS):</strong> Accedi via <code>Process > Color Management > Photometric Color Calibration</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Requirements (Critical):</strong> Immagine DEVE essere plate-solved (WCS metadata OBBLIGATORI). Nessun WCS = dialog disabled.</li>
+                    <li class="fade-line"><strong>Status Label:</strong> Mostra stato corrente (Ready, downloading catalogo, processing, completato, error).</li>
+                    <li class="fade-line"><strong>Background Neutralization Checkbox:</strong> Default checked. Se spuntato, esegui neutralizzazione background durante calibrazione (raccomandato prima di PCC).</li>
+                    <li class="fade-line"><strong>Run PCC Button:</strong> Avvia calibrazione. Fase 1: Download stelle reference catalogo (Gaia DR3/APASS). Fase 2: Estrai stelle immagine con SEP photometry. Fase 3: Fit colori RGB via least-squares matching. Output: moltiplicatori kr, kg, kb e background mean statistiche.</li>
+                    <li class="fade-line"><strong>PCC Distribution Dialog:</strong> Visualizza scatter plots Red/Green e Blue/Green scatter plot: asse X=colore référence, asse Y=colore misurato. Deviazioni dalla diagonale = color calibration error.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Spectrophotometric Color Calibration (SPCC)</h3>
+                <p class="fade-line"><strong>Calibrazione scientifica basata curvé risposta spettrale:</strong> Accedi via <code>Process > Color Management > SPCC</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Method:</strong> Usa database spettrale (filtri, sensori, curve SED) per calibrazione fisicamente coerente.</li>
+                    <li class="fade-line"><strong>Features:</strong> Model fitting, optional chromatic gradient correction, plate-solved + star photometry required.</li>
+                    <li class="fade-line"><strong>Accuracy:</strong> Superior per rendering cromatico fisico-accurato.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Background Neutralization</h3>
+                <p class="fade-line"><strong>Rimuove dominanti cromatiche nel cielo di fondo:</strong> Accedi via <code>Process > Color Management > Background Neutralization</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line">Seleziona regione cielo puro, tool bilancia i canali RGB automaticamente.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Temperature / Tint</h3>
+                <p class="fade-line"><strong>Bilanciamento manuale del bianco via temperatura colore e tinta:</strong> Accedi via <code>Process > Color Management > Temperature/Tint</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Temperature Slider:</strong> Range -100 a +100, default 0. Negativo=freddo (blu), positivo=caldo (rosso). Regola la temperatura colore in modo lineare.</li>
+                    <li class="fade-line"><strong>Tint Slider:</strong> Range -100 a +100, default 0. Negativo=verde, positivo=magenta. Corregge dominanti verde/magenta indipendentemente dalla temperatura.</li>
+                    <li class="fade-line"><strong>Preview Checkbox:</strong> Default checked. Anteprima live dei cambiamenti.</li>
+                    <li class="fade-line"><strong>Protect Shadows/Highlights Checkbox:</strong> Default checked. Protegge pixel near-black e near-white da color cast (evita color fringing negli estremi).</li>
+                    <li class="fade-line"><strong>Reset Button:</strong> Azzera temperature e tint a 0.</li>
+                    <li class="fade-line"><strong>Apply Button:</strong> Applica white balance correction.</li>
+                    <li class="fade-line"><strong>Cancel Button:</strong> Chiude senza applicare.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Magenta Correction</h3>
+                <p class="fade-line"><strong>Soppressione dedicata dominante magenta:</strong> Accedi via <code>Process > Color Management > Magenta Correction</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Amount Slider + Spinbox:</strong> range 0.0-1.0 (slider 0-100), controlla intensità correzione.</li>
+                    <li class="fade-line"><strong>Threshold Slider + Spinbox:</strong> range 0.0-1.0 (slider 0-100), soglia di intervento sulle aree magenta.</li>
+                    <li class="fade-line"><strong>Restrict to Stars Checkbox:</strong> limita la correzione alle stelle tramite star mask.</li>
+                    <li class="fade-line"><strong>Apply / Close:</strong> applica o chiude dialog.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Selective Color Correction</h3>
+                <p class="fade-line"><strong>Regolazione precisa colori in intervalli tonalità specifici:</strong> Accedi via <code>Process > Color Management > Selective Color Correction</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Preset Combobox:</strong> preset di gamma hue preconfigurati.</li>
+                    <li class="fade-line"><strong>Hue Start / Hue End Spinbox:</strong> range 0-360, definisce intervallo tonalità.</li>
+                    <li class="fade-line"><strong>Intensity Spinbox:</strong> range 0-2, step 0.1, default 1.0.</li>
+                    <li class="fade-line"><strong>Minimum Chroma Spinbox:</strong> range 0-1, step 0.05, default 0.05.</li>
+                    <li class="fade-line"><strong>Smoothness Spinbox:</strong> range 0-60, default 10.0.</li>
+                    <li class="fade-line"><strong>Invert Checkbox:</strong> inverte la selezione cromatica.</li>
+                    <li class="fade-line"><strong>Show Mask Checkbox:</strong> mostra maschera di selezione.</li>
+                    <li class="fade-line"><strong>Reset / Apply / Close:</strong> controllo workflow.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">SCNR (Subtractive Chromatic Noise Reduction)</h3>
+                <p class="fade-line"><strong>Rimuove dominante verde generico:</strong> Accedi via <code>Process > Color Management > SCNR</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Common in:</strong> Immagini OSC/DSLR.</li>
+                    <li class="fade-line"><strong>Method Combobox:</strong> Average Neutral (più comune), Maximum Neutral, Minimum Neutral.</li>
+                    <li class="fade-line"><strong>Amount Slider + Spinbox:</strong> range 0.0-1.0 (slider 0-100), intensità correzione.</li>
+                    <li class="fade-line"><strong>Apply / Close:</strong> applica o chiude.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Saturation</h3>
+                <p class="fade-line"><strong>Regolazione saturation cromatica globale o per hue ranges specifici:</strong> Accedi via <code>Process > Color Management > Saturation</code>.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Amount Slider:</strong> Range 0-500 (mostrato come 0.0-5.0×), default 100 (1.0×). Moltiplicatore intensità saturation. 0=grigio, 1=originale, 5=saturation massima.</li>
+                    <li class="fade-line"><strong>BG Factor Slider:</strong> Range 0-500 (mostrato come 0.0-5.0×), default 100 (1.0×). Fattore saturation del background separatamente.</li>
+                    <li class="fade-line"><strong>Hue Presets Combobox:</strong> Opzioni: "All Colors", "Reds", "Yellows", "Greens", "Cyans", "Blues", "Magentas", default "All Colors". Preset rapidi per limitare effetto a colori specifici.</li>
+                    <li class="fade-line"><strong>Hue Center Slider:</strong> Range 0-360°, default 0°. Centro hue per saturation selettiva (quando non è "All Colors").</li>
+                    <li class="fade-line"><strong>Hue Width Slider:</strong> Range 0-360°, default 360°. Larghezza dell'intervallo hue attorno al centro.</li>
+                    <li class="fade-line"><strong>Hue Smooth Slider:</strong> Range 0-180°, default 30°. Smoothness della transizione ai bordi del range hue (feathering).</li>
+                    <li class="fade-line"><strong>Preview Checkbox:</strong> Default checked. Anteprima live.</li>
+                    <li class="fade-line"><strong>Reset Button:</strong> Azzera tutti a valori neutri.</li>
+                    <li class="fade-line"><strong>Apply Button:</strong> Applica saturation changes.</li>
+                    <li class="fade-line"><strong>Cancel Button:</strong> Chiude senza applicare.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Workspace Color Management</h3>
+                <p class="fade-line">Comportamento cromatico coerente tra strumenti e sessioni nel workspace del progetto. Color profile management e ICC profile support.</p>
+            </div>
+        </section>
+
+        <!-- AI Processing -->
+        <section class="content-section" id="tut-ai-processing">
+            <div class="container">
+                <h2 class="section-title fade-line">Elaborazione AI</h2>
+
+                <h3 class="subsection-title fade-line">Cosmic Clarity</h3>
+                <p class="fade-line">Tool esterno per denoise/sharpen con opzioni GPU e parametri dedicati:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Mode Combobox:</strong> selezione modalità di elaborazione (varia con disponibilità GPU/provider).</li>
+                    <li class="fade-line"><strong>GPU Device Combobox:</strong> scelta dispositivo GPU.</li>
+                    <li class="fade-line"><strong>Sharpen Channels Separately Checkbox:</strong> elabora i canali RGB separatamente.</li>
+                    <li class="fade-line"><strong>Auto Detect PSF Checkbox:</strong> stima automatica PSF.</li>
+                    <li class="fade-line"><strong>Non-Stellar PSF Slider:</strong> range 10-80 (mostrato 1.0-8.0), default 30.</li>
+                    <li class="fade-line"><strong>Stellar Amount Slider:</strong> range 0-100 (0.00-1.00), default 50.</li>
+                    <li class="fade-line"><strong>Non-Stellar Amount Slider:</strong> range 0-100 (0.00-1.00), default 50.</li>
+                    <li class="fade-line"><strong>Luminance Denoise Slider:</strong> range 0-100 (0.00-1.00), default 50.</li>
+                    <li class="fade-line"><strong>Color Denoise Slider:</strong> range 0-100 (0.00-1.00), default 50.</li>
+                    <li class="fade-line"><strong>Scale Combobox:</strong> opzioni 2x, 3x, 4x.</li>
+                    <li class="fade-line"><strong>OK/Cancel:</strong> applica o annulla.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">GraXpert</h3>
+                <p class="fade-line">Integrazione GraXpert per rimozione gradienti con controllo versione AI:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>AI Version Combobox:</strong> Latest (auto), 3.0.2, 3.0.1, 2.0.0.</li>
+                    <li class="fade-line"><strong>Use GPU Acceleration Checkbox:</strong> abilita/disabilita uso GPU.</li>
+                    <li class="fade-line"><strong>Strength Spinbox:</strong> range 0.0-1.0, step 0.05, default 0.10.</li>
+                    <li class="fade-line"><strong>OK/Cancel:</strong> conferma o annulla.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">StarNet++</h3>
+                <p class="fade-line">Rimozione stelle con StarNet++ (integrazione esterna):</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Generate Star Mask Checkbox:</strong> crea anche maschera stelle.</li>
+                    <li class="fade-line"><strong>Use GPU Checkbox:</strong> esecuzione GPU (se disponibile).</li>
+                    <li class="fade-line"><strong>Linear Data Checkbox:</strong> default checked, indica dati lineari pre-stretch.</li>
+                    <li class="fade-line"><strong>Stride Spinbox:</strong> range 16-2048, step 32, default 256.</li>
+                    <li class="fade-line"><strong>Run/Close:</strong> avvia o chiude il dialog.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Aberration Remover (RAR)</h3>
+                <p class="fade-line">Correzione aberrazioni tramite modello esterno:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Provider Combobox:</strong> CPU, DirectML, CUDA.</li>
+                    <li class="fade-line"><strong>Patch Size Spinbox:</strong> range 128-2048, default 512.</li>
+                    <li class="fade-line"><strong>Overlap Spinbox:</strong> range 16-512, default 64.</li>
+                    <li class="fade-line"><strong>Browse/Download Model:</strong> selezione modello locale o download da GitHub.</li>
+                    <li class="fade-line"><strong>Run:</strong> esegue correzione.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Image Pipeline -->
+        <section class="content-section" id="tut-image-pipeline">
+            <div class="container">
+                <h2 class="section-title fade-line">Pipeline immagini (preprocessing)</h2>
+                <p class="fade-line">Segui questi passaggi: Conversione → Calibrazione → Registrazione → Stacking.</p>
+
+                <h3 class="subsection-title fade-line">Image Conversion</h3>
+                <p class="fade-line">Conversione file RAW e debayer:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Conversion Dialog:</strong> Add Files, Remove, Clear All, Browse Output, Convert.</li>
+                    <li class="fade-line"><strong>Output Format Combobox:</strong> FITS, XISF, TIFF.</li>
+                    <li class="fade-line"><strong>Bit Depth Combobox:</strong> 16-bit o 32-bit float (default 32-bit float).</li>
+                    <li class="fade-line"><strong>Apply Debayering Checkbox:</strong> default checked per camere colore.</li>
+                    <li class="fade-line"><strong>Debayer Dialog:</strong> pattern Auto/RGGB/BGGR/GRBG/GBRG, metodi Edge-aware o Bilinear, pulsante Apply.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Image Calibration</h3>
+                <p class="fade-line">Calibrazione light frames con master bias/dark/flat:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Use Bias/Dark/Flat Checkboxes:</strong> tutti default checked.</li>
+                    <li class="fade-line"><strong>Select Buttons:</strong> selezione master bias, dark, dark-flat, flat.</li>
+                    <li class="fade-line"><strong>Create Buttons:</strong> create master bias/dark/flat.</li>
+                    <li class="fade-line"><strong>Cosmetic Correction:</strong> checkbox + mode combobox (Sigma-clipping / From Master Dark).</li>
+                    <li class="fade-line"><strong>Hot/Cold Sigma Spinbox:</strong> range 1.0-20.0, default 3.0.</li>
+                    <li class="fade-line"><strong>Bias Level Spinbox:</strong> 0-65535.</li>
+                    <li class="fade-line"><strong>Pedestal Spinbox:</strong> 0-10000.</li>
+                    <li class="fade-line"><strong>Debayer Options:</strong> checkbox debayer + algoritmo Bilinear/VNG/Super Pixel + pattern Bayer.</li>
+                    <li class="fade-line"><strong>Start Calibration:</strong> avvia pipeline di calibrazione.</li>
+                </ul>
+                <p class="fade-line"><strong>Gestione file:</strong> Add Files, Remove, Clear All, log in tempo reale e cancel operazione.</p>
+
+                <h3 class="subsection-title fade-line">Image Registration</h3>
+                <p class="fade-line">Allineamento stelle tra frame:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Load Folder:</strong> carica sequenza da directory.</li>
+                    <li class="fade-line"><strong>Set Reference / Auto:</strong> frame di riferimento manuale o automatico.</li>
+                    <li class="fade-line"><strong>Allow Rotation Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>High Precision (subpixel) Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Detection Sigma:</strong> 1.0-10.0, default 4.0.</li>
+                    <li class="fade-line"><strong>Match Tolerance:</strong> 0.0001-0.01, default 0.002.</li>
+                    <li class="fade-line"><strong>Min/Max Stars:</strong> 5-100 (default 20) / 50-2000 (default 500).</li>
+                    <li class="fade-line"><strong>Start Registration:</strong> avvia allineamento e aggiorna tabella/log.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Image Stacking</h3>
+                <p class="fade-line">Integrazione frame con metodi e rejection avanzata:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Method Combobox:</strong> Mean, Median, Sum, Maximum, Minimum.</li>
+                    <li class="fade-line"><strong>Rejection Combobox:</strong> None, Percentile, Sigma Clipping, MAD Clipping, Sigma-Median, Winsorized Sigma, Linear Fit, Generalized ESD.</li>
+                    <li class="fade-line"><strong>Weighting Combobox:</strong> None, Star Count, FWHM, Noise, Roundness, Quality, Stack Count.</li>
+                    <li class="fade-line"><strong>Normalization Combobox:</strong> None, Additive, Multiplicative, Additive + Scaling, Multiplicative + Scaling.</li>
+                    <li class="fade-line"><strong>Sigma Low/High:</strong> 0.1-10.0 (default 3.0 / 3.0).</li>
+                    <li class="fade-line"><strong>Drizzle Controls:</strong> enable drizzle 2x, fast mode, scale (1.0-4.0, default 2.0), pixfrac (0.1-1.0, default 0.9).</li>
+                    <li class="fade-line"><strong>Debayer Controls:</strong> checkbox + pattern RGGB/BGGR/GBRG/GRBG + algoritmo VNG/Bilinear.</li>
+                    <li class="fade-line"><strong>Filter Controls:</strong> filter combo, mode (Percent/K-Sigma), value 1.0-100.0 (default 90).</li>
+                    <li class="fade-line"><strong>Other Checkboxes:</strong> equalize RGB, fast norm, overlap norm, output norm [0,1], 32-bit output, rejection maps, maximize framing.</li>
+                    <li class="fade-line"><strong>Start Stacking:</strong> avvia integrazione con log dettagliato.</li>
+                </ul>
+                <p class="fade-line"><strong>Gestione dataset:</strong> Add/Remove Files, Load Folder, Select/Deselect All, Set Reference, Pick Comet First/Last, Compute Comet Shifts.</p>
+            </div>
+        </section>
+
+        <!-- Channel Operations -->
+        <section class="content-section" id="tut-channel-ops">
+            <div class="container">
+                <h2 class="section-title fade-line">Operazioni sui canali</h2>
+
+                <h3 class="subsection-title fade-line">Extract / Combine Channels</h3>
+                <p class="fade-line">Divide un'immagine RGB in canali separati o li combina.</p>
+
+                <h3 class="subsection-title fade-line">Linear Fit</h3>
+                <p class="fade-line">Equalizza l'intensità dei canali RGB abbinando le mediane.</p>
+
+                <h3 class="subsection-title fade-line">Image Blending</h3>
+                <p class="fade-line">Fonde due immagini con modalità blend e mascheratura range:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Base/Top Combobox:</strong> selezione immagine base e immagine superiore.</li>
+                    <li class="fade-line"><strong>Blend Mode Combobox:</strong> Normal, Multiply, Screen, Overlay, Add, Subtract, Difference, Soft Light, Hard Light.</li>
+                    <li class="fade-line"><strong>Target Channel Combobox:</strong> Red, Green, Blue, All/RGB.</li>
+                    <li class="fade-line"><strong>Opacity Slider:</strong> 0-100, default 100.</li>
+                    <li class="fade-line"><strong>Low/High Range Sliders:</strong> 0-1000 e 0-1000 (default 0/1000).</li>
+                    <li class="fade-line"><strong>Feather Slider:</strong> 0-500, default 0.</li>
+                    <li class="fade-line"><strong>Show Preview / High Res Checkbox:</strong> anteprima e risoluzione preview.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Star Recomposition</h3>
+                <p class="fade-line">Ricombina starless + stelle con controllo blend/stretch:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Starless / Stars Combobox:</strong> selezione viste input.</li>
+                    <li class="fade-line"><strong>Stretch Mode Combobox:</strong> Generalized Hyperbolic Stretch, Inverse GHS, ArcSinh Stretch, Inverse ArcSinh.</li>
+                    <li class="fade-line"><strong>Color Mode Combobox:</strong> RGB Independent, Human Weighted Luminance, Even Weighted Luminance, Saturation.</li>
+                    <li class="fade-line"><strong>Clip Mode Combobox:</strong> Clip, Rescale, RGB Blend, Global Rescale.</li>
+                    <li class="fade-line"><strong>Spin/Slider Pairs:</strong> regolazioni numeriche sincronizzate dei parametri di fusione.</li>
+                    <li class="fade-line"><strong>Apply/Cancel:</strong> applica o annulla.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Extract / Recombine Luminance</h3>
+                <p class="fade-line">Estrazione e fusione luminanza con controllo colore:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Source Combobox:</strong> selezione immagine sorgente luminanza.</li>
+                    <li class="fade-line"><strong>Color Space Combobox:</strong> HSL, HSV, CIE L*a*b*.</li>
+                    <li class="fade-line"><strong>Blend Slider:</strong> 0-100, default 100.</li>
+                    <li class="fade-line"><strong>Apply/Close:</strong> applica ricombinazione o chiude.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Remove Pedestal</h3>
+                <p class="fade-line">Sottrae il valore minimo di pixel. Essenziale prima dello stretching.</p>
+
+                <h3 class="subsection-title fade-line">Perfect Palette Picker</h3>
+                <p class="fade-line">Compositi narrowband guidati:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Load Buttons:</strong> caricamento canali richiesti per scenario.</li>
+                    <li class="fade-line"><strong>Auto Stretch Channels Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Stretch Slider:</strong> range 10-50, default 25.</li>
+                    <li class="fade-line"><strong>Apply to New View:</strong> crea output in nuova view.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Continuum Subtraction</h3>
+                <p class="fade-line">Sottrazione continuo banda larga da canali narrowband:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Q Factor Spin/Slider:</strong> 0.10-2.00, default 0.80.</li>
+                    <li class="fade-line"><strong>Threshold Spinbox:</strong> 0.5-50.0, default 5.0.</li>
+                    <li class="fade-line"><strong>Curves Blend Spinbox:</strong> 0.0-1.0, default 0.50.</li>
+                    <li class="fade-line"><strong>Output Linear Only Checkbox:</strong> output lineare senza log transform.</li>
+                    <li class="fade-line"><strong>Denoise with Cosmic Clarity Checkbox:</strong> denoise opzionale.</li>
+                    <li class="fade-line"><strong>Execute/Clear/Refresh:</strong> esecuzione e gestione input.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Align Channels</h3>
+                <p class="fade-line">Allineamento dei canali con scelta riferimento e opzioni di trasformazione:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Reference Channel Combobox:</strong> canale di riferimento.</li>
+                    <li class="fade-line"><strong>Align Channel Checkboxes:</strong> abilita/disabilita allineamento per canale target.</li>
+                    <li class="fade-line"><strong>Allow Rotation / Allow Scale:</strong> abilita componenti geometriche aggiuntive.</li>
+                    <li class="fade-line"><strong>Threshold Spinbox:</strong> range 2.0-20.0 sigma, step 0.5, default 4.0.</li>
+                    <li class="fade-line"><strong>Refresh List / Align / Close:</strong> aggiorna input, avvia, chiude.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">NB → RGB Stars</h3>
+                <p class="fade-line">Combinazione stelle NB con stelle RGB:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Load Buttons:</strong> Ha, OIII, SII (optional), OSC stars (optional).</li>
+                    <li class="fade-line"><strong>Ha:OIII Ratio Slider:</strong> 0-100, default 30.</li>
+                    <li class="fade-line"><strong>Saturation Slider:</strong> 0-300, default 100.</li>
+                    <li class="fade-line"><strong>Star Stretch Slider:</strong> 0-800, default 500.</li>
+                    <li class="fade-line"><strong>Enable Star Stretch Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Preview Combine / Push Final:</strong> anteprima e invio risultato in nuova view.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Narrowband Normalization</h3>
+                <p class="fade-line">Normalizzazione scenari SHO/HSO/HOS/HOO:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Scenario Combobox:</strong> SHO, HSO, HOS, HOO.</li>
+                    <li class="fade-line"><strong>Mode Combobox:</strong> Non-linear (Mode=1), Linear (Mode=0).</li>
+                    <li class="fade-line"><strong>Blend Mode Combobox:</strong> Screen, Add, Linear Dodge, Normal.</li>
+                    <li class="fade-line"><strong>Lightness Combobox:</strong> opzioni di gestione luminanza (off/original/Ha).</li>
+                    <li class="fade-line"><strong>SCNR Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Preview / Apply to Current / Push as New:</strong> workflow completo.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Multiscale Decomposition</h3>
+                <p class="fade-line">Decomposizione multiscala con controllo layer:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Layers Spinbox:</strong> 1-10.</li>
+                    <li class="fade-line"><strong>Base Sigma Spinbox:</strong> 0.3-5.0, step 0.1.</li>
+                    <li class="fade-line"><strong>Gain/Threshold/Denoise/Amount:</strong> slider+spin sincronizzati per layer.</li>
+                    <li class="fade-line"><strong>Mode Combobox:</strong> mu-sigma thresholding o linear.</li>
+                    <li class="fade-line"><strong>Preview Combobox:</strong> output finale, residuo o dettaglio layer.</li>
+                    <li class="fade-line"><strong>Linked RGB Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Apply to Image / Send to New Image:</strong> output in-place o nuova view.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Masks -->
+        <section class="content-section" id="tut-masks">
+            <div class="container">
+                <h2 class="section-title fade-line">Maschere</h2>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Mask Type Combobox:</strong> Binary, Range Selection, Lightness, Chrominance, Star Mask, e 8 color masks (Red/Orange/Yellow/Green/Cyan/Blue/Violet/Magenta).</li>
+                    <li class="fade-line"><strong>Preview Stretch Combobox:</strong> Linear, Auto Stretch, Histogram, ArcSinh, Sqrt, Log.</li>
+                    <li class="fade-line"><strong>Preview Size Combobox:</strong> 512px o 1024px.</li>
+                    <li class="fade-line"><strong>Tool Buttons:</strong> Move/Select, Freehand, Ellipse, Select Entire Image.</li>
+                    <li class="fade-line"><strong>Generate Preview / OK / Cancel / Clear Shapes:</strong> genera anteprima, applica, annulla, reset forme.</li>
+                    <li class="fade-line"><strong>Main Checkboxes:</strong> Use Lightness (default checked), Invert Range, Link Limits, Screening.</li>
+                    <li class="fade-line"><strong>Main Sliders:</strong> Blur (0-300), Color Fuzz (0-60), Smoothness (0-200).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Utilities -->
+        <section class="content-section" id="tut-utilities">
+            <div class="container">
+                <h2 class="section-title fade-line">Utilità</h2>
+
+                <h3 class="subsection-title fade-line">Plate Solving</h3>
+                <p class="fade-line">Identifica coordinate celesti e scrive WCS header:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Engine Combobox:</strong> ASTAP o Internal Native Solver.</li>
+                    <li class="fade-line"><strong>Calculate Pixel Scale:</strong> calcolo scala via parametri strumento/sensore.</li>
+                    <li class="fade-line"><strong>Search Simbad:</strong> ricerca oggetto e coordinate.</li>
+                    <li class="fade-line"><strong>Solve / Cancel / Close:</strong> avvio e gestione solving.</li>
+                    <li class="fade-line"><strong>Log Panel:</strong> output passi di solving e diagnostica.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Pixel Math</h3>
+                <p class="fade-line">Espressioni matematiche su canali con editor testo e applicazione diretta:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Expression Editor:</strong> area testo per formula.</li>
+                    <li class="fade-line"><strong>Rescale Result Checkbox:</strong> rimappa min-max a 0-1.</li>
+                    <li class="fade-line"><strong>Apply / Cancel:</strong> applica o annulla.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Star Analysis</h3>
+                <p class="fade-line">Analisi stelle con tabella statistiche:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Threshold Slider:</strong> range 1-20, default 5.</li>
+                    <li class="fade-line"><strong>Log Scale Checkbox:</strong> visualizzazione in scala log.</li>
+                    <li class="fade-line"><strong>Mode Button:</strong> passa tra vista metriche e distribuzione flusso.</li>
+                    <li class="fade-line"><strong>Stats Table:</strong> tabella risultati (FWHM/shape/flux).</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">FITS Header Editor</h3>
+                <p class="fade-line">Visualizza e modifica keyword header FITS:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Table Editor:</strong> elenco keyword/value/comment.</li>
+                    <li class="fade-line"><strong>Set:</strong> aggiunge o aggiorna keyword.</li>
+                    <li class="fade-line"><strong>Delete Selected:</strong> rimuove righe selezionate.</li>
+                    <li class="fade-line"><strong>Save Changes:</strong> salva modifiche header.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Image Annotator</h3>
+                <p class="fade-line">Annotazioni astronomiche con cataloghi e griglia WCS:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Catalog Checkboxes:</strong> Constellations, IC, LdN, Messier, NGC, Sh2, Stars.</li>
+                    <li class="fade-line"><strong>WCS Grid Checkbox:</strong> overlay RA/Dec.</li>
+                    <li class="fade-line"><strong>Color Combobox:</strong> Yellow, Red, Green, Cyan, White.</li>
+                    <li class="fade-line"><strong>Annotate Image:</strong> genera annotazioni automatiche.</li>
+                    <li class="fade-line"><strong>Undo / Redo:</strong> storico modifiche annotazioni.</li>
+                    <li class="fade-line"><strong>Clear All:</strong> reset annotazioni.</li>
+                </ul>
+                
+                <h3 class="subsection-title fade-line">Image Binning</h3>
+                <p class="fade-line">Riduce la risoluzione aggregando pixel adiacenti per migliorare il rapporto segnale/rumore o ridurre la dimensione dei dati:</strong></p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Fattori supportati:</strong> 1x1 (nessun binning), 2x2 e 3x3.</li>
+                    <li class="fade-line"><strong>Use cases:</strong> preprocessing per dataset rumorosi o sotto-campionati, esport rapido per analisi esplorativa, riduzione temporanea della risoluzione per elaborazioni pesanti.</li>
+                    <li class="fade-line"><strong>Comportamento:</strong> operazione distruttiva sull'immagine attiva; viene creato uno stato di undo prima dell'applicazione.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Image Upscale</h3>
+                <p class="fade-line">Ingrandisce un'immagine scegliendo il metodo di interpolazione più adatto al tuo scopo:</strong></p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Metodi:</strong> Nearest (più veloce, preserva transizioni nette), Bilinear (veloce), Bicubic (più preciso), Lanczos4 (migliore qualità).</li>
+                    <li class="fade-line"><strong>Consigli:</strong> usa Lanczos4 per ingrandimenti finali di qualità, Bicubic per compromesso qualità/velocità; evita Nearest per output destinati alla presentazione se non richiesto per motivi specifici.</li>
+                    <li class="fade-line"><strong>Aspect Ratio:</strong> l'Upscale preserva l'aspect ratio di origine quando l'opzione è attiva nella dialog.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">CLAHE</h3>
+                <p class="fade-line">Contrasto locale adattivo:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Clip Slider:</strong> range 1-5000, default 200.</li>
+                    <li class="fade-line"><strong>Tile Slider:</strong> range 1-128, default 8.</li>
+                    <li class="fade-line"><strong>Opacity Slider:</strong> range 0-100, default 100.</li>
+                    <li class="fade-line"><strong>Preview Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Reset / Apply / Close:</strong> controllo flusso completo.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Wavescale HDR</h3>
+                <p class="fade-line">HDR multiscala con parametri di compressione:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Compression Slider:</strong> 10-500, default 150.</li>
+                    <li class="fade-line"><strong>Scales Slider:</strong> 2-10, default 5.</li>
+                    <li class="fade-line"><strong>Gamma Slider:</strong> 10-1000, default 500.</li>
+                    <li class="fade-line"><strong>Dimming Slider:</strong> 50-300, default 100.</li>
+                    <li class="fade-line"><strong>Opacity Slider:</strong> 0-100, default 100.</li>
+                    <li class="fade-line"><strong>Compare Checkbox:</strong> mostra originale.</li>
+                    <li class="fade-line"><strong>Update Preview / Apply / Close:</strong> anteprima e applicazione.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Aberration Inspector</h3>
+                <p class="fade-line">Griglia 3×3 per valutazione qualità ottica.</p>
+
+                <h3 class="subsection-title fade-line">Blink Comparator</h3>
+                <p class="fade-line">Confronto alternato tra due viste:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>View 1 / View 2 Combobox:</strong> selezione finestre da comparare.</li>
+                    <li class="fade-line"><strong>Blink Rate Spinbox:</strong> 50-5000 ms, step 50, default 500.</li>
+                    <li class="fade-line"><strong>Play/Pause:</strong> avvia o ferma alternanza.</li>
+                    <li class="fade-line"><strong>Refresh Views:</strong> aggiorna lista viste.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Correction Brush</h3>
+                <p class="fade-line">Rimozione artefatti locale: Content-Aware con template matching + seamless clone, oppure Standard (mediana). Non usa modelli AI.</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Radius Slider:</strong> 1-200, default 12.</li>
+                    <li class="fade-line"><strong>Feather Slider:</strong> 0-100, default 50.</li>
+                    <li class="fade-line"><strong>Opacity Slider:</strong> 0-100, default 100.</li>
+                    <li class="fade-line"><strong>Method Combobox:</strong> Content-Aware (Slow, Best), Standard (Median).</li>
+                    <li class="fade-line"><strong>Auto-stretch Preview:</strong> on/off.</li>
+                    <li class="fade-line"><strong>Target Median Spinbox:</strong> 0.01-0.9, default 0.25.</li>
+                    <li class="fade-line"><strong>Linked Channels:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Undo / Redo / Apply to Document:</strong> storico e commit nel documento attivo.</li>
+                    <li class="fade-line"><strong>Zoom Out / Zoom In / Fit:</strong> controlli vista nel dialog.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Rotate & Crop</h3>
+                <p class="fade-line">Ritaglio e rotazione interattivi:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Rotation Spinbox+Slider:</strong> -180° a +180°, step 0.1, default 0.</li>
+                    <li class="fade-line"><strong>Aspect Ratio Combobox:</strong> Free, 1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16.</li>
+                    <li class="fade-line"><strong>Apply:</strong> applica su immagine attiva.</li>
+                    <li class="fade-line"><strong>Batch Crop:</strong> applica crop a tutte le immagini aperte.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Star Halo Removal</h3>
+                <p class="fade-line">Riduzione aloni stellari con preview locale:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Reduction Slider:</strong> range 0-3.</li>
+                    <li class="fade-line"><strong>Linear Data Checkbox:</strong> default unchecked.</li>
+                    <li class="fade-line"><strong>Preview Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Apply Target Combobox:</strong> overwrite active view o create new view.</li>
+                    <li class="fade-line"><strong>Zoom +/- / Fit / Reset / Apply:</strong> controlli completi nel dialog.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Morphology</h3>
+                <p class="fade-line">Operazioni morfologiche per riduzione stelle/dettagli:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Operation Combobox:</strong> Erosion, Dilation, Opening, Closing.</li>
+                    <li class="fade-line"><strong>Apply Target Combobox:</strong> overwrite view attiva o crea nuova view.</li>
+                    <li class="fade-line"><strong>Preview Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Parameter Spin/Slider Pairs:</strong> controlli numerici sincronizzati per kernel/iterazioni.</li>
+                    <li class="fade-line"><strong>Zoom +/-, Fit, Reset, Apply:</strong> workflow completo nel dialog.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">RAW to FITS Converter</h3>
+                <p class="fade-line">Conversione batch RAW con gestione formato output:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Output Format Combobox:</strong> FITS, XISF, TIFF.</li>
+                    <li class="fade-line"><strong>Bit Depth Combobox:</strong> 16-bit, 32-bit float (default 32-bit float).</li>
+                    <li class="fade-line"><strong>Debayer Checkbox:</strong> default checked.</li>
+                    <li class="fade-line"><strong>Add/Remove/Clear Files:</strong> gestione lista batch.</li>
+                    <li class="fade-line"><strong>Browse Output:</strong> selezione cartella destinazione.</li>
+                    <li class="fade-line"><strong>Convert:</strong> avvia conversione.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Effects -->
+        <section class="content-section" id="tut-effects">
+            <div class="container">
+                <h2 class="section-title fade-line">Effetti</h2>
+
+                <h3 class="subsection-title fade-line">AstroSpike</h3>
+                <p class="fade-line">Spike di diffrazione artificiali:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Add Star / Eraser:</strong> aggiunge o cancella stelle target.</li>
+                    <li class="fade-line"><strong>Size Slider:</strong> 1-50, default 4.</li>
+                    <li class="fade-line"><strong>Erase Slider:</strong> 5-200, default 20.</li>
+                    <li class="fade-line"><strong>Enable Halo / Enable Rainbow:</strong> effetti opzionali.</li>
+                    <li class="fade-line"><strong>Undo/Redo, Reset, Apply:</strong> gestione completa editing.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">RAW Editor</h3>
+                <p class="fade-line">Editor luce/colore con controlli continui (slider+spinbox) e Apply/Cancel.</p>
+            </div>
+        </section>
+
+        <!-- Scripting -->
+        <section class="content-section" id="tut-scripting">
+            <div class="container">
+                <h2 class="section-title fade-line">Scripting e automazione</h2>
+
+                <h3 class="subsection-title fade-line">TStar Scripts</h3>
+                <p class="fade-line">Browser script integrati:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Script List:</strong> elenco script disponibili.</li>
+                    <li class="fade-line"><strong>Preview Panel:</strong> mostra contenuto script.</li>
+                    <li class="fade-line"><strong>Run Script:</strong> esegue script selezionato.</li>
+                    <li class="fade-line"><strong>Edit Script:</strong> apre script in modifica.</li>
+                    <li class="fade-line"><strong>Refresh:</strong> ricarica lista script.</li>
+                </ul>
+
+                <h3 class="subsection-title fade-line">Script Runner</h3>
+                <p class="fade-line">Esecuzione script personalizzati .tss con variabili:</p>
+                <ul class="feature-list">
+                    <li class="fade-line"><strong>Script Editor:</strong> area testo sorgente script.</li>
+                    <li class="fade-line"><strong>Output Log:</strong> log esecuzione.</li>
+                    <li class="fade-line"><strong>Predefined Script Combobox:</strong> selezione script predefiniti.</li>
+                    <li class="fade-line"><strong>Variables Table:</strong> gestione variabili runtime.</li>
+                    <li class="fade-line"><strong>Add/Remove Variable:</strong> gestione parametri.</li>
+                    <li class="fade-line"><strong>Load/Save:</strong> carica/salva file script.</li>
+                    <li class="fade-line"><strong>Run/Stop:</strong> avvio e interruzione esecuzione.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Shortcuts -->
+        <section class="content-section" id="tut-shortcuts">
+            <div class="container">
+                <h2 class="section-title fade-line">Scorciatoie da tastiera</h2>
+                <div class="shortcuts-table">
+                    <div class="shortcut-row fade-line"><span class="shortcut-key">Ctrl+O</span><span class="shortcut-desc">Apri file</span></div>
+                    <div class="shortcut-row fade-line"><span class="shortcut-key">Ctrl+S</span><span class="shortcut-desc">Salva file</span></div>
+                    <div class="shortcut-row fade-line"><span class="shortcut-key">Ctrl+Z</span><span class="shortcut-desc">Annulla</span></div>
+                    <div class="shortcut-row fade-line"><span class="shortcut-key">Ctrl+Shift+Z</span><span class="shortcut-desc">Ripristina</span></div>
+                    <div class="shortcut-row fade-line"><span class="shortcut-key">Ctrl+0</span><span class="shortcut-desc">Adatta alla finestra</span></div>
+                    <div class="shortcut-row fade-line"><span class="shortcut-key">Ctrl +</span><span class="shortcut-desc">Zoom avanti</span></div>
+                    <div class="shortcut-row fade-line"><span class="shortcut-key">Ctrl -</span><span class="shortcut-desc">Zoom indietro</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips -->
+        <section class="content-section" id="tut-tips">
+            <div class="container">
+                <h2 class="section-title fade-line">Consigli e buone pratiche</h2>
+                <ul class="feature-list">
+                    <li class="fade-line">Lavora sempre su una copia dei tuoi dati originali.</li>
+                    <li class="fade-line">Usa Annulla frequentemente — ogni operazione è reversibile.</li>
+                    <li class="fade-line">Per i migliori risultati, esegui lo stretch DOPO la rimozione del fondo.</li>
+                    <li class="fade-line">Abilita RGB Link per le immagini a colori per mantenere il bilanciamento cromatico.</li>
+                    <li class="fade-line">Controlla il pannello Console per i messaggi di elaborazione.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="images/Logo.webp" alt="TStar Logo" width="32" height="32" loading="lazy">
+                <span>TStar</span>
+            </div>
+            <nav class="footer-nav">
+                <a href="index.html">Home</a>
+                <a href="tutorials.html">Tutorials</a>
+                <a href="https://github.com/Ft2801/TStar/releases" target="_blank" rel="noopener noreferrer">Download</a>
+                <a href="https://github.com/Ft2801/TStar" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+            <p class="footer-copy">© 2026 Fabio Tempera — TStar Astronomy Software. Licenza MIT.</p>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
